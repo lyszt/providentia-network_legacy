@@ -18,19 +18,16 @@ from bs4 import BeautifulSoup
 from pathlib import Path
 from google import genai
 from google.genai import types
-from rich import console
-
-
-from main import gemini_client
 from .audio import Speak
+
 GEMINI_TOKEN = os.getenv('GEMINI_TOKEN')
 import discord
+
 class SecurityError(Exception):
     pass
 
 class DiscordAgent:
-    def __init__(self, gemini_client: genai.Client, console_obj: console.Console):
-        self.console = console_obj
+    def __init__(self, gemini_client: genai.Client):
         self.gemini_client = gemini_client
         self.intents = discord.Intents.default()
         self.intents.message_content = True
@@ -38,12 +35,11 @@ class DiscordAgent:
         self.intents.reactions = True
         self.intents.members = True
         self.discord_client = discord.Client(intents=self.intents)
-        pass
 
     async def execute_order(self, interaction, request: str, client):
         def setCommand(prompt: str) -> dict:
             try:
-                self.console.log(f"Generating command for prompt: {prompt}")
+                print(f"Generating command for prompt: {prompt}")
 
                 system_prompt = f"""GENERATE PYTHON CODE FOR DISCORD BOT, REACTING TO USER INSIDE
                 FUNCTION:
@@ -62,70 +58,49 @@ class DiscordAgent:
         EXAMPLE OUTPUT:
         async def execute(message, client, console):
             await interaction.response.send_message("Greetings.")
-        
-
         """
-                response = gemini_client.models.generate_content(
+
+                response = self.gemini_client.models.generate_content(
                     model="gemini-2.0-flash-thinking-exp-01-21",
                     config={'thinking_config': {'include_thoughts': True}},
                     contents=system_prompt,
                 )
 
-                # Clean the generated code
-                clean_code = re.sub(
-                    r'```.*?```|#.*|"interaction"|`',
-                    '',
-                    response.text
-                ).strip()
+                clean_code = re.sub(r'```.*?```|#.*|"interaction"|`', '', response.text).strip()
                 clean_code = clean_code.replace("python","", 1)
                 process = {
                     'command_code': clean_code,
                     'thoughts': [part for part in response.candidates[0].content.parts if part.thought]
                 }
-
                 return process
             except Exception as e:
-                self.console.log(f"[red]Command generation error: {str(e)}[\\red]")
-                code = '''async def execute(message, client, console)
-            await interaction.response.send_message("Systems critical - engineer required.")'''
-                process = {
-                    'command_code': code,
-                    'thoughts': []
-                }
-                return process
+                print(f"Command generation error: {str(e)}")
+                code = '''async def execute(message, client, console):
+    await interaction.response.send_message("Systems critical - engineer required.")'''
+                return {'command_code': code, 'thoughts': []}
 
         def buildCommand(command_code: str):
             try:
-                # 1. Create temp directory if needed
                 os.makedirs("temp", exist_ok=True)
-
-                # 2. Write to temp/command.py
                 file_path = os.path.join("temp", "command.py")
                 with open(file_path, "w", encoding='UTF-8') as f:
                     f.write(command_code)
 
-                # 3. Import from temp directory
-                spec = importlib.util.spec_from_file_location(
-                    "temp.command",
-                    file_path
-                )
+                spec = importlib.util.spec_from_file_location("temp.command", file_path)
                 command_module = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(command_module)
-
                 return command_module
-
             except Exception as e:
-                self.console.log(f"C[red]Command build failed: {e}[\\red]")
+                print(f"Command build failed: {e}")
                 return None
 
-        async def execute_module(interaction, client, module, logger):
+        async def execute_module(interaction, client, module):
             if module and hasattr(module, 'execute'):
                 try:
-                    await module.execute(interaction, client, logger)
+                    await module.execute(interaction, client, print)
                 except Exception as err:
                     await interaction.channel.send(f"Detected error: {err}")
 
-        # Unified audio generation function
         def build_audio(text):
             Speak().text_to_speech(text)
             Speak().play_audio("temp/speech.mp3")
@@ -136,50 +111,34 @@ class DiscordAgent:
 
         if result['thoughts']:
             for thought in result['thoughts']:
-                self.console.log(f"[green]{thought}[/green]")  # Fixed closing tag
-                # Process all thoughts in parallel
+                print(f"Thought: {thought}")
                 with ThreadPoolExecutor() as pool:
-                    await asyncio.get_event_loop().run_in_executor(
-                        pool,
-                        build_audio,
-                        thought
-                    )
+                    await asyncio.get_event_loop().run_in_executor(pool, build_audio, thought)
         else:
-            # Offload blocking Gemini call to thread
             with ThreadPoolExecutor() as pool:
                 thought = await asyncio.get_event_loop().run_in_executor(
                     pool,
-                    lambda: gemini_client.models.generate_content(
-                        model="gemini-1.5-flash",
-                        contents=f"You are a voice assistant."
-                                 f"In first person, summarize the actions you have performed in {result['command_code']}."
-                                 f"Speak in past tense."
-                                 f"Be respectful, serious, and call me sir.",
+                    lambda: self.gemini_client.models.generate_content(
+                        model="gemini-2-5-flash",
+                        contents=f"You are a voice assistant. In first person, summarize the actions you performed in {result['command_code']}. Speak in past tense. Be respectful, serious, and call me sir."
                     )
                 )
-
-            self.console.log(f"[green]{thought.text}[/green]")
-
-            # Run module execution and audio in parallel
+            print(f"Thought: {thought.text}")
             with ThreadPoolExecutor() as pool:
                 await asyncio.gather(
-                    execute_module(interaction, client, module, self.console),
-                    asyncio.get_event_loop().run_in_executor(
-                        pool,
-                        build_audio,
-                        thought.text
-                    )
+                    execute_module(interaction, client, module),
+                    asyncio.get_event_loop().run_in_executor(pool, build_audio, thought.text)
                 )
 
     async def send_message(self, input, chat_id):
         DISCORD_TOKEN = os.getenv('DISCORD_TOKEN')
-        if DISCORD_TOKEN is None:
-            print("DISCORD_TOKEN is not found. Make sure the .env file is in the right location.")
+        if not DISCORD_TOKEN:
+            print("DISCORD_TOKEN not found. Make sure the .env file is in the right location.")
             return
 
         @self.discord_client.event
         async def on_ready():
-            self.console.log(f"Providence initialized at {datetime.datetime.now()}")
+            print(f"Providence initialized at {datetime.datetime.now()}")
             channel = self.discord_client.get_channel(int(chat_id))
             if channel:
                 await channel.send(input)

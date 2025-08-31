@@ -12,6 +12,7 @@ pyautogui
 pynacl
 asyncssh
 keyboard
+audioop-lts
 undetected_chromedriver
 setuptools
 bs4
