@@ -5,39 +5,27 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="251f8584-6353-4ca3-ae53-b119564864d7" name="Changes" comment="Making a migration to django">
-      <change beforePath="$PROJECT_DIR$/providentia/Assets/CSS/default.css" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/CSS/default.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Assets/JS/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/JS/main.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Config/preferences.json" beforeDir="false" afterPath="$PROJECT_DIR$/Config/preferences.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Data/build.py" beforeDir="false" afterPath="$PROJECT_DIR$/Data/build.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Data/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/Data/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Configuration/configure.py" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Configuration/configure.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Discordjs/bot.js" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Discordjs/bot.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Executioner/.gitkeep" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Executioner/.gitkeep" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Executioner/audio.py" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Executioner/audio.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Executioner/discord.py" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Executioner/discord.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Executioner/ponto.py" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Executioner/ponto.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Executioner/weather.py" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Executioner/weather.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Initialization/.gitkeep" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Initialization/.gitkeep" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Investigator/.gitkeep" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Investigator/.gitkeep" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Language/response.py" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Language/response.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Network/.gitkeep" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Network/.gitkeep" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Prompts/prompts.py" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Prompts/prompts.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Reasoner/.gitkeep" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Reasoner/.gitkeep" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Reasoner/DefaultMode/.gitkeep" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Reasoner/DefaultMode/.gitkeep" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Reasoner/TaskPositive/.gitkeep" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Reasoner/TaskPositive/.gitkeep" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/Modules/Security/verify.py" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Security/verify.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/providentia/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/providentia/asgi.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/providentia/settings.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/providentia/urls.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/providentia/providentia/wsgi.py" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/automations/WebDriver/WebDriver.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/automations/WebDriver/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/automations/sigaa/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/automations/sigaa/sigaa.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/automations/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/providentia/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/providentia/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/providentia/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/providentia/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -80,6 +68,7 @@
       <recent name="$PROJECT_DIR$/outdated" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/automations/WebDriver" />
       <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/providentia" />
     </key>
@@ -101,7 +90,7 @@
       <updated>1756607853777</updated>
       <workItem from="1756607855075" duration="734000" />
       <workItem from="1756608772514" duration="185000" />
-      <workItem from="1756609032336" duration="1738000" />
+      <workItem from="1756609032336" duration="4626000" />
     </task>
     <task id="LOCAL-00001" summary="Making a migration to django">
       <option name="closed" value="true" />
@@ -128,5 +117,15 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Making a migration to django" />
     <option name="LAST_COMMIT_MESSAGE" value="Making a migration to django" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/automations/WebDriver/WebDriver.py</url>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>
