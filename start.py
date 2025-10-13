@@ -15,6 +15,11 @@ def run_telegram():
         django.setup()
         call_command("run_bot")
 
+def run_discord():
+    if __name__ == "__main__" or os.environ.get("RUN_MAIN") == "true":
+        from django.core.management import call_command
+        django.setup()
+        call_command("run_discord")
 
 if __name__ == "__main__":
     p1 = Process(target=run_django)
@@ -23,5 +28,9 @@ if __name__ == "__main__":
     p2 = Process(target=run_telegram)
     p2.start()
 
+    p3 = Process(target=run_discord)
+    p3.start()
+
     p1.join()
     p2.join()
+    p3.join()
