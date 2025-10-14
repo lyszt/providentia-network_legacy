@@ -4,21 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="251f8584-6353-4ca3-ae53-b119564864d7" name="Changes" comment="More data from sigaa homepage">
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.agent.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask2agent.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.edit.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/background/management/commands/run_discord.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+    <list default="true" id="251f8584-6353-4ca3-ae53-b119564864d7" name="Changes" comment="Providentia can now run telegram bot, itself, discord bot and other services all at once">
+      <change afterPath="$PROJECT_DIR$/Modules/Central/center.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Modules/Central/cortex.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/background/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/background/apps.py" beforeDir="false" afterPath="$PROJECT_DIR$/background/apps.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/background/management/commands/Clairemont/Bot/Modules/ClairemontBot.py" beforeDir="false" afterPath="$PROJECT_DIR$/background/management/commands/Clairemont/Bot/Modules/ClairemontBot.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/background/management/commands/Clairemont/Bot/Modules/Speech/AudioGen.py" beforeDir="false" afterPath="$PROJECT_DIR$/background/management/commands/Clairemont/Bot/Modules/Speech/AudioGen.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/background/management/commands/Clairemont/Bot/Modules/Speech/Prompts.py" beforeDir="false" afterPath="$PROJECT_DIR$/background/management/commands/Clairemont/Bot/Modules/Speech/Prompts.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/background/management/commands/Clairemont/Bot/Modules/Speech/RandomInteraction.py" beforeDir="false" afterPath="$PROJECT_DIR$/background/management/commands/Clairemont/Bot/Modules/Speech/RandomInteraction.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/background/management/commands/Clairemont/Bot/Modules/Speech/Shitpost.py" beforeDir="false" afterPath="$PROJECT_DIR$/background/management/commands/Clairemont/Bot/Modules/Speech/Shitpost.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/background/management/commands/Clairemont/Bot/Modules/ClairemontBot.py" beforeDir="false" afterPath="$PROJECT_DIR$/background/management/commands/Clairemont/Bot/Modules/ProvidentiaBot.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/background/management/commands/run_bot.py" beforeDir="false" afterPath="$PROJECT_DIR$/background/management/commands/run_bot.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/background/management/commands/run_discord.py" beforeDir="false" afterPath="$PROJECT_DIR$/background/management/commands/run_discord.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/background/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/background/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/background/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/background/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/providentia/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/providentia/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/start.py" beforeDir="false" afterPath="$PROJECT_DIR$/start.py" afterDir="false" />
     </list>
@@ -54,7 +52,8 @@
         <entry key="$PROJECT_DIR$" value="main" />
       </map>
     </option>
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/background/management/commands/Clairemont" />
+    <option name="SET_USER_NAME_GLOBALLY" value="false" />
   </component>
   <component name="GithubDefaultAccount">
     <option name="defaultAccountId" value="1623b2ba-9ee0-4c24-9ef2-5530efa62c45" />
@@ -69,13 +68,14 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Django Server.providentia-network.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "development",
+    "git-widget-placeholder": "master",
     "last_opened_file_path": "/home/abensoft/PycharmProjects/providentia-network/background/management/commands",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -106,6 +106,7 @@
       <option name="PARENT_ENVS" value="true" />
       <envs>
         <env name="PYTHONUNBUFFERED" value="1" />
+        <env name="DJANGO_SETTINGS_MODULE" value="providentia.settings" />
       </envs>
       <option name="SDK_HOME" value="" />
       <option name="WORKING_DIRECTORY" value="" />
@@ -145,6 +146,8 @@
       <workItem from="1757506718555" duration="511000" />
       <workItem from="1760383791151" duration="947000" />
       <workItem from="1760384751391" duration="650000" />
+      <workItem from="1760395086320" duration="2712000" />
+      <workItem from="1760470135844" duration="3477000" />
     </task>
     <task id="LOCAL-00001" summary="Making a migration to django">
       <option name="closed" value="true" />
@@ -186,7 +189,15 @@
       <option name="project" value="LOCAL" />
       <updated>1756618309985</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Providentia can now run telegram bot, itself, discord bot and other services all at once">
+      <option name="closed" value="true" />
+      <created>1760389249831</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1760389249831</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -197,7 +208,8 @@
     <MESSAGE value="Added sigaa scraping back" />
     <MESSAGE value="made a run script and added telegram" />
     <MESSAGE value="More data from sigaa homepage" />
-    <option name="LAST_COMMIT_MESSAGE" value="More data from sigaa homepage" />
+    <MESSAGE value="Providentia can now run telegram bot, itself, discord bot and other services all at once" />
+    <option name="LAST_COMMIT_MESSAGE" value="Providentia can now run telegram bot, itself, discord bot and other services all at once" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

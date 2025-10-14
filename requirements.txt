@@ -33,3 +33,4 @@ translate
 undetected_chromedriver
 Werkzeug
 rich
+pyperclip

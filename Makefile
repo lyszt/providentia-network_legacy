@@ -20,7 +20,7 @@ migrate:
 
 run-backend:
 	@echo "Starting Django development server..."
-	python manage.py runserver
+	python start.py
 
 run-frontend:
 	@echo "Starting frontend dev server..."

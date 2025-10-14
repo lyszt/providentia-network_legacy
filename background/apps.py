@@ -18,7 +18,7 @@ class BackgroundConfig(AppConfig):
             import discord
             import sys
 
-            bot_path = Path(__file__).resolve().parent / "management" / "commands" / "Clairemont" / "Bot" / "Modules" / "ClairemontBot.py"
+            bot_path = Path(__file__).resolve().parent / "management" / "commands" / "Clairemont" / "Bot" / "Modules" / "ProvidentiaBot.py"
             if not bot_path.exists():
                 print(f"Providentia bot file not found at {bot_path}")
                 return
@@ -37,7 +37,7 @@ class BackgroundConfig(AppConfig):
             bot_directory = str(bot_path.parent.parent.parent)  # points to the Bot/ directory's parent (Clairemont)
             ShadowBot = getattr(module, "ShadowBot", None)
             if ShadowBot is None:
-                print("ShadowBot class not found in ClairemontBot.py")
+                print("ShadowBot class not found in ProvidentiaBot.py")
                 return
 
             bot_instance = ShadowBot(intents, directory=bot_directory)
